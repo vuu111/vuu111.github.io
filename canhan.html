@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-OS 2025 // HUYNH VU CYBER-INTERFACE</title>
+  <title>V-OS 2025 // HỒ SƠ ĐA PHƯƠNG TIỆN - TRẦN HUỲNH VŨ</title>
 
-  <!-- Google Font: Orbitron & Plus Jakarta Sans -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
@@ -16,13 +16,15 @@
   <style>
     :root {
       --neon-cyan: #00f2fe;
+      --neon-blue: #4facfe;
       --neon-pink: #ff007f;
       --neon-purple: #9d4edd;
       --neon-gold: #ffd166;
       --neon-green: #00ff88;
-      --bg-dark: #060913;
-      --panel-bg: rgba(10, 16, 32, 0.75);
-      --panel-border: rgba(0, 242, 254, 0.3);
+      --bg-dark: #070a14;
+      --panel-bg: rgba(13, 19, 38, 0.85);
+      --panel-border: rgba(0, 242, 254, 0.28);
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -38,10 +40,9 @@
       color: #fff;
       min-height: 100vh;
       overflow-x: hidden;
-      cursor: crosshair;
+      line-height: 1.6;
     }
 
-    /* Canvas Hạt Sao Chạy Nền */
     #particleCanvas {
       position: fixed;
       top: 0;
@@ -52,52 +53,50 @@
       pointer-events: none;
     }
 
-    /* Hiệu ứng quét dòng Scanline như màn hình tương lai */
-    .scanline-overlay {
+    .scanline {
       position: fixed;
       inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
       background-size: 100% 4px;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.6;
+      opacity: 0.5;
     }
 
-    /* HUD Top Bar */
-    .hud-bar {
+    /* Header HUD */
+    header {
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 5%;
-      background: rgba(6, 9, 19, 0.9);
+      padding: 14px 6%;
+      background: rgba(7, 10, 20, 0.92);
       border-bottom: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.25);
       backdrop-filter: blur(15px);
     }
 
-    .hud-logo {
-      font-family: 'Orbitron', monospace;
-      font-size: 1.3rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--neon-cyan);
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 12px;
-      text-shadow: 0 0 10px var(--neon-cyan);
+      font-family: 'Orbitron', monospace;
+      color: var(--neon-cyan);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
     }
 
-    .hud-actions {
+    .hud-controls {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
     }
 
     .hud-btn {
-      background: rgba(0, 242, 254, 0.1);
+      background: rgba(0, 242, 254, 0.08);
       border: 1px solid var(--neon-cyan);
       color: var(--neon-cyan);
       padding: 8px 16px;
@@ -113,71 +112,55 @@
 
     .hud-btn:hover {
       background: var(--neon-cyan);
-      color: #000;
+      color: #070a14;
       box-shadow: 0 0 20px var(--neon-cyan);
-      transform: scale(1.05);
+      transform: translateY(-2px);
     }
 
-    /* Container */
-    .cyber-container {
-      max-width: 1200px;
-      margin: 30px auto 60px;
-      padding: 0 20px;
+    .container {
+      max-width: 1240px;
+      margin: 30px auto 80px;
+      padding: 0 24px;
       position: relative;
       z-index: 2;
     }
 
-    /* Hologram Hero Banner */
-    .hologram-hero {
+    /* Hero Bio */
+    .hero-hologram {
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 20px;
-      padding: 35px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 0 45px rgba(0, 242, 254, 0.15);
       backdrop-filter: blur(20px);
       display: grid;
-      grid-template-columns: 240px 1fr 280px;
-      gap: 30px;
+      grid-template-columns: 220px 1fr 300px;
+      gap: 35px;
       align-items: center;
     }
 
-    .hologram-hero::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: conic-gradient(transparent, rgba(0, 242, 254, 0.1), transparent 30%);
-      animation: rotateHolo 8s linear infinite;
-      pointer-events: none;
-    }
-
-    /* Khung Avatar Cyberpunk */
-    .avatar-cyber-frame {
+    .avatar-wrapper {
       position: relative;
       width: 200px;
       height: 200px;
       margin: 0 auto;
     }
 
-    .cyber-hex-ring {
+    .ring-spin-1 {
       position: absolute;
       inset: -8px;
       border: 2px dashed var(--neon-cyan);
       border-radius: 50%;
-      animation: spinClockwise 15s linear infinite;
+      animation: spin 16s linear infinite;
     }
 
-    .cyber-hex-ring-2 {
+    .ring-spin-2 {
       position: absolute;
       inset: -16px;
-      border: 1px solid var(--neon-pink);
+      border: 1px solid var(--neon-purple);
       border-radius: 50%;
-      animation: spinCounter 10s linear infinite;
-      opacity: 0.7;
+      animation: spinBack 12s linear infinite;
+      opacity: 0.6;
     }
 
     .avatar-img {
@@ -186,339 +169,284 @@
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--neon-cyan);
-      box-shadow: 0 0 25px var(--neon-cyan);
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
     }
 
-    /* Hero Text */
-    .hero-text h1 {
+    .hero-center h1 {
       font-family: 'Orbitron', sans-serif;
       font-size: 2.2rem;
+      font-weight: 900;
       color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-shadow: 0 0 20px var(--neon-cyan);
+      letter-spacing: 1px;
     }
 
-    .hero-role {
-      font-size: 1rem;
-      color: var(--neon-gold);
-      margin-top: 5px;
+    .hero-title-tag {
       font-family: 'Fira Code', monospace;
-    }
-
-    .hero-desc {
-      margin-top: 15px;
-      color: #cbd5e1;
+      color: var(--neon-gold);
       font-size: 0.95rem;
-      line-height: 1.6;
+      margin-top: 6px;
     }
 
-    .hero-tags {
+    .hero-bio-p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-top: 15px;
+      line-height: 1.65;
+    }
+
+    .quick-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
     }
 
-    .cyber-tag {
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid var(--neon-cyan);
-      padding: 6px 14px;
-      border-radius: 4px;
+    .meta-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 6px;
       font-size: 0.8rem;
       font-family: 'Fira Code', monospace;
       color: var(--neon-cyan);
     }
 
-    /* Thẻ RPG Status (Level & HP/Mana) */
-    .rpg-stats-panel {
-      background: rgba(5, 10, 24, 0.85);
+    /* Panel Chỉ Số RPG */
+    .rpg-dossier {
+      background: rgba(8, 12, 26, 0.9);
       border: 1px solid rgba(255, 0, 127, 0.4);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 22px;
       box-shadow: 0 0 20px rgba(255, 0, 127, 0.15);
     }
 
-    .rpg-title {
+    .dossier-header {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--neon-pink);
       display: flex;
       justify-content: space-between;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 0, 127, 0.2);
+      padding-bottom: 8px;
     }
 
-    .stat-row {
-      margin-bottom: 12px;
-    }
+    .dossier-row { margin-bottom: 12px; }
 
-    .stat-label-group {
+    .dossier-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-family: 'Fira Code', monospace;
       margin-bottom: 4px;
     }
 
-    .bar-bg {
-      height: 8px;
+    .bar-track {
+      height: 7px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 4px;
       overflow: hidden;
     }
 
-    .hp-bar { height: 100%; background: linear-gradient(90deg, #ff0844, #ffb199); width: 95%; }
-    .mp-bar { height: 100%; background: linear-gradient(90deg, #00f2fe, #4facfe); width: 88%; }
-    .exp-bar { height: 100%; background: linear-gradient(90deg, #ffd166, #fffc00); width: 75%; }
+    .bar-fill-hp { height: 100%; background: linear-gradient(90deg, #ff0844, #ff8177); width: 92%; }
+    .bar-fill-mp { height: 100%; background: linear-gradient(90deg, #00f2fe, #4facfe); width: 88%; }
+    .bar-fill-exp { height: 100%; background: linear-gradient(90deg, #ffd166, #f39c12); width: 80%; }
 
-    /* Thanh Điều Hướng Chuyển Đổi Tab Cyber */
-    .cyber-tabs {
+    /* Counter Strip */
+    .counter-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .counter-item {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .counter-item:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+    }
+
+    .counter-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
+    .counter-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tabs Bar */
+    .cyber-nav-tabs {
       display: flex;
-      gap: 15px;
-      margin: 40px 0 25px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 14px;
+      margin: 45px 0 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       padding-bottom: 15px;
       overflow-x: auto;
     }
 
-    .tab-btn {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 12px 26px;
+    .tab-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 12px 24px;
       border-radius: 8px;
-      color: #94a3b8;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.3s;
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(157, 78, 221, 0.2));
-      border-color: var(--neon-cyan);
-      color: #fff;
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
-    }
-
-    .tab-btn:hover {
-      color: #fff;
-      border-color: var(--neon-cyan);
-    }
-
-    /* Nội dung các Tab */
-    .tab-content {
-      display: none;
-      animation: fadeInTab 0.4s ease forwards;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* 3D TILT CARDS GRID (KỸ NĂNG VÀ VŨ KHÍ CÔNG NGHỆ) */
-    .cyber-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 25px;
-    }
-
-    .tilt-card {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 28px;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: perspective(1000px);
-      transition: border-color 0.3s, box-shadow 0.3s;
-      cursor: pointer;
-    }
-
-    .tilt-card:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 35px rgba(0, 242, 254, 0.35);
-    }
-
-    .card-glare {
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-
-    .tilt-card:hover .card-glare {
-      opacity: 1;
-    }
-
-    .tilt-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .card-icon-hex {
-      width: 52px;
-      height: 52px;
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid var(--neon-cyan);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: var(--neon-cyan);
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
-    }
-
-    .card-power-level {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.85rem;
-      color: var(--neon-pink);
-      padding: 4px 10px;
-      border: 1px solid var(--neon-pink);
-      border-radius: 4px;
-    }
-
-    .tilt-card h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .tilt-card p {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .interactive-badge-hint {
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--neon-cyan);
-      font-size: 0.8rem;
-      font-family: 'Fira Code', monospace;
+      transition: all 0.25s;
+      white-space: nowrap;
     }
 
-    /* MINI GAME: BUG HUNTER (BẮN BUG XẢ STRESS) */
-    .game-arena {
-      background: rgba(8, 12, 25, 0.9);
-      border: 2px dashed var(--neon-green);
-      border-radius: 20px;
-      padding: 30px;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+    .tab-pill.active {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(157, 78, 221, 0.25));
+      border-color: var(--neon-cyan);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
     }
 
-    .game-scoreboard {
-      display: flex;
-      justify-content: space-around;
-      max-width: 500px;
-      margin: 0 auto 25px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.2rem;
-      color: var(--neon-green);
+    .tab-pill:hover {
+      color: #fff;
+      border-color: var(--neon-cyan);
     }
 
-    .bug-spawn-zone {
-      height: 300px;
-      background: rgba(0, 0, 0, 0.6);
-      border-radius: 12px;
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .tab-pane.active { display: block; }
+
+    /* Cards Grid */
+    .cards-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .dossier-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
       position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(0, 255, 136, 0.3);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
     }
 
-    .cyber-bug {
+    .dossier-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0, 242, 254, 0.25);
+    }
+
+    /* Thumbnail thẻ bài bên ngoài */
+    .card-thumb-wrap {
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dossier-card:hover .card-thumb {
+      transform: scale(1.08);
+    }
+
+    .thumb-badge {
       position: absolute;
-      width: 50px;
-      height: 50px;
-      background: var(--neon-pink);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.3rem;
-      cursor: crosshair;
-      box-shadow: 0 0 20px var(--neon-pink);
-      transition: transform 0.1s;
-      animation: bugShake 0.4s infinite alternate;
-    }
-
-    /* TERMINAL CONSOLE HACKER */
-    .terminal-window {
-      background: #020408;
+      top: 12px;
+      right: 12px;
+      background: rgba(7, 10, 20, 0.85);
       border: 1px solid var(--neon-cyan);
-      border-radius: 14px;
-      box-shadow: 0 0 35px rgba(0, 242, 254, 0.2);
-      overflow: hidden;
-      font-family: 'Fira Code', monospace;
-    }
-
-    .terminal-header {
-      background: rgba(0, 242, 254, 0.15);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--neon-cyan);
-    }
-
-    .term-dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot-red { background: #ff5f56; }
-    .dot-yellow { background: #ffbd2e; }
-    .dot-green { background: #27c93f; }
-
-    .terminal-body {
-      padding: 20px;
-      height: 350px;
-      overflow-y: auto;
-      font-size: 0.9rem;
-      color: var(--neon-green);
-      line-height: 1.6;
-    }
-
-    .terminal-input-row {
-      display: flex;
-      align-items: center;
-      padding: 12px 20px;
-      background: rgba(0, 0, 0, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .term-prompt {
       color: var(--neon-cyan);
-      margin-right: 10px;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-family: 'Orbitron';
+      padding: 3px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(5px);
     }
 
-    .term-input {
+    .card-inner-body {
+      padding: 22px;
       flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* MODAL SCI-FI DEEP DIVE */
-    .sci-modal-backdrop {
+    .card-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-summary-p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip-item {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .click-prompt {
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* MODAL MEDIA GALLERY ĐỈNH CAO */
+    .media-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(4, 7, 16, 0.88);
       backdrop-filter: blur(20px);
       z-index: 2000;
       display: flex;
@@ -530,291 +458,554 @@
       transition: all 0.3s ease;
     }
 
-    .sci-modal-backdrop.active {
+    .media-modal-backdrop.active {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .sci-modal-box {
-      background: #090e1f;
+    .media-modal-window {
+      background: #0d1428;
       border: 2px solid var(--neon-cyan);
       border-radius: 20px;
-      max-width: 650px;
+      max-width: 780px;
       width: 100%;
-      padding: 35px;
+      max-height: 90vh;
+      overflow-y: auto;
       box-shadow: 0 0 60px rgba(0, 242, 254, 0.4);
-      transform: scale(0.85);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
     }
 
-    .sci-modal-backdrop.active .sci-modal-box {
-      transform: scale(1);
+    /* Khung ảnh to trong modal */
+    .modal-banner-box {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--panel-border);
     }
 
-    .modal-close-cyber {
+    .modal-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9);
+      transition: transform 0.5s ease;
+    }
+
+    .modal-banner-box:hover .modal-banner-img {
+      transform: scale(1.03);
+    }
+
+    .modal-banner-overlay {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 36px;
-      height: 36px;
+      inset: 0;
+      background: linear-gradient(to top, #0d1428 5%, transparent 60%);
+    }
+
+    .modal-tag-chip {
+      position: absolute;
+      bottom: 15px;
+      left: 25px;
+      background: rgba(0, 242, 254, 0.2);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-family: 'Orbitron';
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-exit-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       border: 1px solid var(--neon-pink);
-      background: transparent;
+      background: rgba(7, 10, 20, 0.85);
       color: var(--neon-pink);
-      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
+      z-index: 10;
       transition: all 0.2s;
     }
 
-    .modal-close-cyber:hover {
+    .btn-exit-modal:hover {
       background: var(--neon-pink);
       color: #fff;
       box-shadow: 0 0 15px var(--neon-pink);
     }
 
-    /* Keyframes */
-    @keyframes spinClockwise { 100% { transform: rotate(360deg); } }
-    @keyframes spinCounter { 100% { transform: rotate(-360deg); } }
-    @keyframes rotateHolo { 100% { transform: rotate(360deg); } }
-    @keyframes bugShake { 0% { transform: scale(1); } 100% { transform: scale(1.15) rotate(10deg); } }
-    @keyframes fadeInTab { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-content-area {
+      padding: 25px 30px 35px;
+    }
+
+    .modal-heading-title {
+      font-family: 'Orbitron';
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .modal-rich-text {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    /* Bảng thông số chi tiết trong Modal */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .spec-item {
+      font-size: 0.85rem;
+    }
+
+    .spec-name {
+      color: var(--neon-cyan);
+      font-family: 'Fira Code';
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      color: #fff;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* FAQ */
+    .faq-container { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px; overflow: hidden; }
+    .faq-q { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; color: #fff; }
+    .faq-q:hover { background: rgba(0, 242, 254, 0.05); }
+    .faq-a { padding: 0 24px 20px; color: var(--text-muted); font-size: 0.92rem; display: none; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 15px; }
+    .faq-item.active .faq-a { display: block; }
+    .faq-item.active .faq-icon { transform: rotate(180deg); color: var(--neon-cyan); }
+
+    /* Toast */
+    #copyToast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #0e162d;
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 242, 254, 0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 3000;
+    }
+
+    #copyToast.show { transform: translateY(0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 35px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: rgba(7, 10, 20, 0.95);
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spinBack { 100% { transform: rotate(-360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 900px) {
-      .hologram-hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .hero-tags { justify-content: center; }
+      .hero-hologram { grid-template-columns: 1fr; text-align: center; }
+      .quick-meta { justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Nền Canvas Tương Tác Hạt Sao Tinh Cầu -->
   <canvas id="particleCanvas"></canvas>
-  <div class="scanline-overlay"></div>
+  <div class="scanline"></div>
 
-  <!-- HUD Control Bar -->
-  <header class="hud-bar">
-    <div class="hud-logo">
-      <i class="fas fa-shield-alt"></i> V-OS // 2025.PRO
+  <!-- Toast Copy -->
+  <div id="copyToast"><i class="fas fa-check-circle" style="color:var(--neon-cyan)"></i> <span id="toastMsg">Đã sao chép!</span></div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-group">
+      <i class="fas fa-terminal"></i> V-OS // HUYNHVU.MEDIA
     </div>
-    <div class="hud-actions">
-      <button class="hud-btn" id="audioToggleBtn" onclick="toggleAudio()"><i class="fas fa-volume-up"></i> Âm Thanh: BẬT</button>
-      <button class="hud-btn" onclick="triggerEasterEgg()"><i class="fas fa-bolt"></i> Siêu Nạp</button>
+    <div class="hud-controls">
+      <button class="hud-btn" id="audioToggle" onclick="toggleSound()"><i class="fas fa-volume-up"></i> Âm Thanh: BẬT</button>
+      <button class="hud-btn" onclick="copyInfo('tranvu11102001@gmail.com', 'Đã chép Email: tranvu11102001@gmail.com')"><i class="fas fa-envelope"></i> Copy Email</button>
     </div>
   </header>
 
-  <div class="cyber-container">
+  <div class="container">
     
-    <!-- Hero Profile Phong Cách Game Hologram -->
-    <div class="hologram-hero">
-      <div class="avatar-cyber-frame">
-        <div class="cyber-hex-ring"></div>
-        <div class="cyber-hex-ring-2"></div>
+    <!-- Hero Profile -->
+    <div class="hero-hologram">
+      <div class="avatar-wrapper">
+        <div class="ring-spin-1"></div>
+        <div class="ring-spin-2"></div>
         <img class="avatar-img" src="https://img6.thuthuatphanmem.vn/uploads/2022/11/18/anh-avatar-don-gian-ma-dep_081757969.jpg" alt="Trần Huỳnh Vũ">
       </div>
 
-      <div class="hero-text">
+      <div class="hero-center">
         <h1>Trần Huỳnh Vũ</h1>
-        <div class="hero-role">&lt;CYBER FRONTEND ARCHITECT & CREATIVE DESIGNER /&gt;</div>
-        <p class="hero-desc">
-          Sinh viên năm cuối ngành <strong>Công Nghệ Thông Tin</strong> tại <strong>Cao Đẳng Kỹ Thuật Công Nghệ Nha Trang</strong>. Đam mê biến mã nguồn khô khan thành trải nghiệm thị giác sống động và lôi cuốn người dùng.
+        <div class="hero-title-tag">&lt; FRONTEND DEVELOPER & CREATIVE MEDIA DESIGNER /&gt;</div>
+        <p class="hero-bio-p">
+          Sinh viên năm cuối ngành <strong>Công Nghệ Thông Tin</strong> tại <strong>Trường Cao Đẳng Kỹ Thuật Công Nghệ Nha Trang</strong>. Đam mê thiết kế giao diện giàu hình ảnh tương tác, kết hợp giữa tư duy lập trình vững chắc và mắt thẩm mỹ thị giác nhạy bén.
         </p>
-        <div class="hero-tags">
-          <span class="cyber-tag">📍 NHA TRANG CITY</span>
-          <span class="cyber-tag">⚡ FRONTEND ES6+</span>
-          <span class="cyber-tag">🎨 UI/UX VISION</span>
-          <span class="cyber-tag">🤖 AI EXPLORER</span>
+
+        <div class="quick-meta">
+          <span class="meta-badge"><i class="fas fa-birthday-cake"></i> 11/10/2001</span>
+          <span class="meta-badge"><i class="fas fa-university"></i> CĐ Kỹ Thuật Công Nghệ Nha Trang</span>
+          <span class="meta-badge"><i class="fas fa-map-marker-alt"></i> TP. Nha Trang, Khánh Hòa</span>
+          <span class="meta-badge"><i class="fas fa-check-circle" style="color:var(--neon-green)"></i> Sẵn sàng thực tập 2025</span>
         </div>
       </div>
 
-      <!-- Chỉ số RPG Character Stats -->
-      <div class="rpg-stats-panel">
-        <div class="rpg-title">
-          <span>NHÂN VẬT: PHÁP SƯ CODE</span>
-          <span>LV. 24</span>
+      <!-- Bảng Chỉ Số Năng Lực RPG -->
+      <div class="rpg-dossier">
+        <div class="dossier-header">
+          <span>HỒ SƠ NĂNG LƯỢNG</span>
+          <span>LV. 24 SPECIALIST</span>
         </div>
-        <div class="stat-row">
-          <div class="stat-label-group"><span>SỨC MẠNH LOGIC (HP)</span><span>950/1000</span></div>
-          <div class="bar-bg"><div class="hp-bar"></div></div>
+        <div class="dossier-row">
+          <div class="dossier-label"><span>LẬP TRÌNH WEB (FRONTEND)</span><span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill-hp"></div></div>
         </div>
-        <div class="stat-row">
-          <div class="stat-label-group"><span>NĂNG LƯỢNG SÁNG TẠO (MP)</span><span>880/1000</span></div>
-          <div class="bar-bg"><div class="mp-bar"></div></div>
+        <div class="dossier-row">
+          <div class="dossier-label"><span>MỸ THUẬT & PHỐI MÀU UI</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill-mp"></div></div>
         </div>
-        <div class="stat-row">
-          <div class="stat-label-group"><span>EXP TIẾN HÓA</span><span>75%</span></div>
-          <div class="bar-bg"><div class="exp-bar"></div></div>
+        <div class="dossier-row">
+          <div class="dossier-label"><span>TƯ DUY CHIẾN LƯỢC MOBA</span><span>95%</span></div>
+          <div class="bar-track"><div class="bar-fill-exp"></div></div>
         </div>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="cyber-tabs">
-      <button class="tab-btn active" onclick="switchTab(this, 'tabArsenal')"><i class="fas fa-boxes"></i> KHO VŨ KHÍ KỸ NĂNG</button>
-      <button class="tab-btn" onclick="switchTab(this, 'tabProjects')"><i class="fas fa-rocket"></i> DỰ ÁN CHIẾN DỊCH</button>
-      <button class="tab-btn" onclick="switchTab(this, 'tabMinigame')"><i class="fas fa-gamepad"></i> MINI GAME: BUG HUNTER</button>
-      <button class="tab-btn" onclick="switchTab(this, 'tabTerminal')"><i class="fas fa-terminal"></i> HACKER CONSOLE (CLI)</button>
-    </div>
-
-    <!-- TAB 1: KHO VŨ KHÍ KỸ NĂNG (3D TILT CARDS) -->
-    <div class="tab-content active" id="tabArsenal">
-      <div class="cyber-grid">
-
-        <!-- Card 1 -->
-        <div class="tilt-card" onclick="openDeepDive('frontend')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex"><i class="fas fa-code"></i></div>
-            <div class="card-power-level">PWR 85%</div>
-          </div>
-          <h3>Lập Trình Frontend</h3>
-          <p>Kiến tạo giao diện Cyberpunk siêu mượt bằng HTML5, CSS3 Grid/Animation và JavaScript ES6+ tối ưu 60 FPS.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-hand-pointer"></i> Nhấp để mở kho dữ liệu chi tiết</div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="tilt-card" onclick="openDeepDive('art')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex" style="color: var(--neon-pink); border-color: var(--neon-pink);"><i class="fas fa-palette"></i></div>
-            <div class="card-power-level" style="color: var(--neon-pink); border-color: var(--neon-pink);">PWR 90%</div>
-          </div>
-          <h3>Mỹ Thuật & Cảm Thụ Màu</h3>
-          <p>Bậc thầy phối màu tương phản Neon, phác thảo Wireframe và tư duy bố cục thị giác cuốn hút người xem.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-hand-pointer"></i> Nhấp để mở kho dữ liệu chi tiết</div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="tilt-card" onclick="openDeepDive('gaming')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex" style="color: var(--neon-gold); border-color: var(--neon-gold);"><i class="fas fa-crosshairs"></i></div>
-            <div class="card-power-level" style="color: var(--neon-gold); border-color: var(--neon-gold);">RANK: CHIẾN TƯỚNG</div>
-          </div>
-          <h3>Tư Duy Tác Chiến MOBA</h3>
-          <p>Kỹ năng đọc bản đồ, phản xạ dưới áp lực 0.1 giây và phối hợp tác chiến Call Team trong Liên Quân Mobile.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-hand-pointer"></i> Nhấp để mở kho dữ liệu chi tiết</div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="tilt-card" onclick="openDeepDive('video')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex" style="color: var(--neon-green); border-color: var(--neon-green);"><i class="fas fa-video"></i></div>
-            <div class="card-power-level" style="color: var(--neon-green); border-color: var(--neon-green);">PWR 80%</div>
-          </div>
-          <h3>Biên Tập Video Kỹ Thuật Số</h3>
-          <p>Cắt ghép nhịp nhạc Beat-Sync trên CapCut, lồng ghép âm thanh SFX chuẩn điện ảnh và tạo hiệu ứng bắt mắt.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-hand-pointer"></i> Nhấp để mở kho dữ liệu chi tiết</div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- TAB 2: DỰ ÁN CHIẾN DỊCH -->
-    <div class="tab-content" id="tabProjects">
-      <div class="cyber-grid">
-        <div class="tilt-card" onclick="openDeepDive('project1')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex"><i class="fas fa-vr-cardboard"></i></div>
-            <div class="card-power-level">DỰ ÁN SỐ 01</div>
-          </div>
-          <h3>V-OS Hologram Portfolio</h3>
-          <p>Hệ điều hành hồ sơ cá nhân viết bằng JS thuần tích hợp Web Audio và hạt Canvas lượng tử.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-eye"></i> Xem hồ sơ kỹ thuật</div>
-        </div>
-
-        <div class="tilt-card" onclick="openDeepDive('project2')">
-          <div class="card-glare"></div>
-          <div class="tilt-card-header">
-            <div class="card-icon-hex" style="color: var(--neon-cyan);"><i class="fas fa-map-marked-alt"></i></div>
-            <div class="card-power-level">DỰ ÁN SỐ 02</div>
-          </div>
-          <h3>Nha Trang Cyber Travel</h3>
-          <p>Cổng thông tin du lịch thông minh, tìm kiếm ẩm thực và chỉ đường thời gian thực cho du khách.</p>
-          <div class="interactive-badge-hint"><i class="fas fa-eye"></i> Xem hồ sơ kỹ thuật</div>
+        <div style="margin-top: 15px; font-size: 0.75rem; color: var(--text-muted); text-align: center; font-family:'Fira Code';">
+          STATUS: ONLINE & READY TO CODE
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: MINI GAME BẮN BUG -->
-    <div class="tab-content" id="tabMinigame">
-      <div class="game-arena">
-        <h2 style="font-family: 'Orbitron'; color: var(--neon-green); margin-bottom: 10px;">TIÊU DIỆT SÂU BỌ (BUG HUNTER)</h2>
-        <p style="color: #94a3b8; margin-bottom: 20px;">Nhấp thật nhanh vào con Bug để tiêu diệt nó và giải cứu hệ thống!</p>
-        <div class="game-scoreboard">
-          <div>ĐIỂM: <span id="gameScore" style="color: #fff;">0</span></div>
-          <div>THỜI GIAN: <span id="gameTimer" style="color: #fff;">30s</span></div>
-        </div>
-        <button class="hud-btn" style="margin: 0 auto 20px;" onclick="startGame()"><i class="fas fa-play"></i> BẮT ĐẦU CHƠI</button>
-        <div class="bug-spawn-zone" id="spawnZone">
-          <div class="cyber-bug" id="theBug" style="display:none;" onclick="hitBug()"><i class="fas fa-bug"></i></div>
-        </div>
+    <!-- Dải Thống Kê Số Liệu Khủng -->
+    <div class="counter-strip">
+      <div class="counter-item">
+        <div class="counter-val">03+</div>
+        <div class="counter-desc">Năm Đào Tạo CNTT Chính Quy</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-val">12+</div>
+        <div class="counter-desc">Module Đồ Án & Dự Án Mini</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-val">600+</div>
+        <div class="counter-desc">Giờ Thực Hành Lập Trình & CSS</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-val">TOP 1%</div>
+        <div class="counter-desc">Rank Chiến Tướng Liên Quân</div>
       </div>
     </div>
 
-    <!-- TAB 4: TERMINAL HACKER CONSOLE -->
-    <div class="tab-content" id="tabTerminal">
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="term-dot dot-red"></div>
-          <div class="term-dot dot-yellow"></div>
-          <div class="term-dot dot-green"></div>
-          <span style="font-size: 0.8rem; color: #fff; margin-left: 10px;">guest@huynhvu-terminal:~ (Gõ 'help' để xem lệnh)</span>
+    <!-- Thanh Điều Hướng Tab Chi Tiết -->
+    <div class="cyber-nav-tabs">
+      <button class="tab-pill active" onclick="navigateTab(this, 'tabSkills')"><i class="fas fa-laptop-code"></i> KỸ NĂNG & TÀI NĂNG (CÓ ẢNH)</button>
+      <button class="tab-pill" onclick="navigateTab(this, 'tabProjects')"><i class="fas fa-folder-open"></i> DỰ ÁN CHI TIẾT (CASE STUDY)</button>
+      <button class="tab-pill" onclick="navigateTab(this, 'tabHobbies')"><i class="fas fa-heart"></i> ĐỜI SỐNG & DU LỊCH</button>
+      <button class="tab-pill" onclick="navigateTab(this, 'tabFAQ')"><i class="fas fa-question-circle"></i> FAQ HỎI ĐÁP</button>
+    </div>
+
+    <!-- TAB 1: KỸ NĂNG & TÀI NĂNG (MỖI THẺ ĐỀU CÓ ẢNH THẬT KHI CLICK) -->
+    <div class="tab-pane active" id="tabSkills">
+      <div class="cards-matrix">
+        
+        <!-- Mục 1: Code -->
+        <div class="dossier-card" onclick="openMediaModal('frontend')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Code IDE">
+            <span class="thumb-badge">TECH</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Lập Trình Web Frontend</h3>
+            <p class="card-summary-p">Kiến trúc HTML5 ngữ nghĩa, CSS3 Animation 60 FPS và JavaScript ES6+ tương tác trực tiếp DOM.</p>
+            <div class="card-chips">
+              <span class="chip-item">HTML5</span>
+              <span class="chip-item">CSS Grid</span>
+              <span class="chip-item">JS ES6+</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Nhấp xem ảnh chụp dự án & thông số</div>
+          </div>
         </div>
-        <div class="terminal-body" id="termOutput">
-          <p>> KHỞI TẠO HỆ THỐNG V-OS KẾT NỐI TRẦN HUỲNH VŨ THÀNH CÔNG.</p>
-          <p>> Gõ <span style="color:var(--neon-cyan)">help</span> để hiển thị danh sách các lệnh có thể thực thi.</p>
+
+        <!-- Mục 2: Hội Họa -->
+        <div class="dossier-card" onclick="openMediaModal('art')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80" alt="Art Paint">
+            <span class="thumb-badge" style="color:var(--neon-pink); border-color:var(--neon-pink)">CREATIVE</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Mỹ Thuật, Hội Họa & UI/UX</h3>
+            <p class="card-summary-p">Năng khiếu vẽ tay, cảm thụ màu sắc xuất sắc và áp dụng quy tắc tỷ lệ vàng vào thiết kế web.</p>
+            <div class="card-chips">
+              <span class="chip-item">Vẽ tay</span>
+              <span class="chip-item">Phối màu 60-30-10</span>
+              <span class="chip-item">Canva Pro</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Nhấp xem tác phẩm & bảng phối màu</div>
+          </div>
         </div>
-        <div class="terminal-input-row">
-          <span class="term-prompt">user@cyber:~$</span>
-          <input type="text" class="term-input" id="termInput" autofocus placeholder="Nhập lệnh (vd: help, about, skills, contact)..." onkeydown="handleTerminal(event)">
+
+        <!-- Mục 3: Game -->
+        <div class="dossier-card" onclick="openMediaModal('gaming')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" alt="Gaming Setup">
+            <span class="thumb-badge" style="color:var(--neon-gold); border-color:var(--neon-gold)">ESPORTS</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Game MOBA & Chiến Thuật</h3>
+            <p class="card-summary-p">Đạt mức Chiến Tướng Liên Quân Mobile. Rèn luyện phản xạ nhanh 0.1s và khả năng lãnh đạo đội hình.</p>
+            <div class="card-chips">
+              <span class="chip-item">Liên Quân</span>
+              <span class="chip-item">Top 1% Rank</span>
+              <span class="chip-item">Call Team</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Nhấp xem thông số tướng & chiến tích</div>
+          </div>
+        </div>
+
+        <!-- Mục 4: Edit Video -->
+        <div class="dossier-card" onclick="openMediaModal('video')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80" alt="Video Timeline">
+            <span class="thumb-badge" style="color:var(--neon-green); border-color:var(--neon-green)">MEDIA</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Biên Tập & Sáng Tạo Video</h3>
+            <p class="card-summary-p">Dựng Vlog và video ngắn TikTok/Shorts với kỹ thuật cắt beat-sync nhịp điệu bài hát đỉnh cao.</p>
+            <div class="card-chips">
+              <span class="chip-item">CapCut Pro</span>
+              <span class="chip-item">Beat-sync</span>
+              <span class="chip-item">Color Grading</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Nhấp xem timeline dựng & thông số xuất file</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: DỰ ÁN CHI TIẾT (CÓ ẢNH MOCKUP) -->
+    <div class="tab-pane" id="tabProjects">
+      <div class="cards-matrix">
+        
+        <div class="dossier-card" onclick="openMediaModal('proj_vos')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=80" alt="Cyber V-OS">
+            <span class="thumb-badge">CORE</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">V-OS Hologram Portfolio</h3>
+            <p class="card-summary-p">Trang hồ sơ cá nhân tương tác bằng JavaScript thuần, tích hợp hạt Canvas đồ họa và Web Audio API.</p>
+            <div class="card-chips">
+              <span class="chip-item">Web Audio</span>
+              <span class="chip-item">Canvas 2D</span>
+              <span class="chip-item">CSS 3D</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem kiến trúc kỹ thuật & giao diện</div>
+          </div>
+        </div>
+
+        <div class="dossier-card" onclick="openMediaModal('proj_travel')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" alt="Nha Trang Beach">
+            <span class="thumb-badge">TRAVEL</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Nha Trang Travel Discovery</h3>
+            <p class="card-summary-p">Website quảng bá cảnh quan và ẩm thực biển Nha Trang với bộ lọc bãi tắm và bản đồ chỉ đường thông minh.</p>
+            <div class="card-chips">
+              <span class="chip-item">UI/UX Travel</span>
+              <span class="chip-item">Filter System</span>
+              <span class="chip-item">Google Maps</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem giao diện ứng dụng & tính năng</div>
+          </div>
+        </div>
+
+        <div class="dossier-card" onclick="openMediaModal('proj_task')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=80" alt="Task App">
+            <span class="thumb-badge">APP</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Smart Task & Deadline Manager</h3>
+            <p class="card-summary-p">Ứng dụng quản trị thời gian và bài tập với đồng hồ Pomodoro và khả năng lưu trữ tự động LocalStorage.</p>
+            <div class="card-chips">
+              <span class="chip-item">Pomodoro</span>
+              <span class="chip-item">LocalStorage</span>
+              <span class="chip-item">DOM Filter</span>
+            </div>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem sơ đồ chức năng & demo</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: ĐỜI SỐNG & DU LỊCH (CÓ ẢNH THẬT) -->
+    <div class="tab-pane" id="tabHobbies">
+      <div class="cards-matrix">
+        
+        <div class="dossier-card" onclick="openMediaModal('hobby_travel')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80" alt="Road Trip">
+            <span class="thumb-badge" style="color:var(--neon-green); border-color:var(--neon-green)">ROAD TRIP</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Phượt & Cung Đường Biển</h3>
+            <p class="card-summary-p">Khám phá các cung đèo Lương Sơn, đèo Cù Hin ngắm nhìn bình minh Nha Trang để nạp năng lượng sáng tạo.</p>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem ảnh cung đường & tọa độ check-in</div>
+          </div>
+        </div>
+
+        <div class="dossier-card" onclick="openMediaModal('hobby_music')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Headphones Music">
+            <span class="thumb-badge">LO-FI</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Âm Nhạc Cho Sự Tập Trung</h3>
+            <p class="card-summary-p">Dòng nhạc Lo-fi Beats và Synthwave giúp kích thích trạng thái tập trung sâu suốt hàng giờ lập trình.</p>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem playlist & thiết bị tai nghe</div>
+          </div>
+        </div>
+
+        <div class="dossier-card" onclick="openMediaModal('hobby_ai')">
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80" alt="AI Neural">
+            <span class="thumb-badge" style="color:var(--neon-purple); border-color:var(--neon-purple)">AI LAB</span>
+          </div>
+          <div class="card-inner-body">
+            <h3 class="card-heading">Nghiên Cứu Công Nghệ AI</h3>
+            <p class="card-summary-p">Tận dụng ChatGPT và Claude 3.5 Sonnet để rà soát lỗi code và đẩy nhanh tiến độ làm dự án.</p>
+            <div class="click-prompt"><i class="fas fa-image"></i> Xem các Prompt mẫu & quy trình ứng dụng</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: FAQ -->
+    <div class="tab-pane" id="tabFAQ">
+      <div class="faq-container">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Trần Huỳnh Vũ đang tìm kiếm cơ hội làm việc nào?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-a">
+            Tôi đang tích cực tìm kiếm vị trí <strong>Thực tập sinh hoặc Junior Frontend Developer</strong> tại Nha Trang hoặc làm việc từ xa (Remote). Tôi có thể bắt đầu ngay và sẵn sàng tiếp thu công nghệ mới nhanh chóng.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Bạn có nhận làm dự án Web Freelance không?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-a">
+            Có! Tôi nhận thiết kế Landing Page, trang giới thiệu sản phẩm, Portfolio cá nhân với phong cách hiện đại, chuẩn Responsive trên mọi thiết bị di động.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Làm thế nào để liên hệ phỏng vấn hoặc hợp tác nhanh nhất?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-a">
+            Bạn có thể gửi email trực tiếp qua <strong>tranvu11102001@gmail.com</strong>. Tôi thường xuyên kiểm tra hòm thư và sẽ phản hồi trong vòng 24 giờ làm việc.
+          </div>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- POP-UP MODAL SCI-FI DEEP DIVE -->
-  <div class="sci-modal-backdrop" id="sciModal" onclick="closeModalOutside(event)">
-    <div class="sci-modal-box">
-      <button class="modal-close-cyber" onclick="closeSciModal()"><i class="fas fa-times"></i></button>
-      <div style="font-family: 'Orbitron'; color: var(--neon-cyan); font-size: 0.85rem;" id="modalCategory">KHO DỮ LIỆU BẢO MẬT</div>
-      <h2 style="font-family: 'Orbitron'; font-size: 1.8rem; margin: 10px 0 15px; color: #fff;" id="modalHeading">Tiêu đề</h2>
-      <div style="color: #cbd5e1; line-height: 1.7; font-size: 0.95rem;" id="modalBody">
-        Nội dung phân tích...
+  <!-- CỬA SỔ POP-UP MEDIA GALLERY ĐỈNH CAO (HIỂN THỊ ẢNH TO + THÔNG TIN CHI TIẾT) -->
+  <div class="media-modal-backdrop" id="mediaModal" onclick="closeModalByBackdrop(event)">
+    <div class="media-modal-window">
+      <button class="btn-exit-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      
+      <!-- Khung ảnh lớn trong Modal -->
+      <div class="modal-banner-box">
+        <img class="modal-banner-img" id="mImg" src="" alt="Modal Banner">
+        <div class="modal-banner-overlay"></div>
+        <div class="modal-tag-chip" id="mChip">CHUYÊN MỤC</div>
+      </div>
+
+      <!-- Nội dung chữ & số liệu -->
+      <div class="modal-content-area">
+        <h2 class="modal-heading-title" id="mTitle">Tiêu đề</h2>
+        
+        <!-- Bảng thông số kỹ thuật -->
+        <div class="spec-grid" id="mSpecs">
+          <!-- Render tự động bằng Javascript -->
+        </div>
+
+        <div class="modal-rich-text" id="mText">
+          Nội dung phân tích chuyên sâu...
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT ENGINE TƯƠNG TÁC SIÊU MƯỢT -->
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 <strong>Trần Huỳnh Vũ</strong> • Sinh viên CNTT Trường Cao Đẳng Kỹ Thuật Công Nghệ Nha Trang.</p>
+      <p style="margin-top:6px; font-size:0.8rem; color:#64748b;">Hệ thống V-OS Cybernetic Media Portfolio • Bản quyền giao diện thuộc về Trần Huỳnh Vũ.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ENGINE XỬ LÝ ẢNH VÀ DỮ LIỆU ĐA TẦNG -->
   <script>
-    /* ================= 1. BỘ TỔNG HỢP ÂM THANH SCI-FI (WEB AUDIO API) ================= */
+    /* ================= 1. BỘ TẠO ÂM THANH SCI-FI ================= */
     let audioCtx = null;
-    let audioEnabled = true;
+    let soundActive = true;
 
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+    function getAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
 
-    function playBeep(freq = 600, type = 'sine', duration = 0.08) {
-      if (!audioEnabled) return;
-      initAudio();
+    function playBeep(freq = 650, duration = 0.07, type = 'sine') {
+      if (!soundActive) return;
+      getAudio();
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -823,283 +1014,307 @@
       } catch (e) {}
     }
 
-    function toggleAudio() {
-      audioEnabled = !audioEnabled;
-      const btn = document.getElementById('audioToggleBtn');
-      btn.innerHTML = audioEnabled ? '<i class="fas fa-volume-up"></i> Âm Thanh: BẬT' : '<i class="fas fa-volume-mute"></i> Âm Thanh: TẮT';
-      if (audioEnabled) playBeep(880, 'sine', 0.1);
+    function toggleSound() {
+      soundActive = !soundActive;
+      const btn = document.getElementById('audioToggle');
+      btn.innerHTML = soundActive ? '<i class="fas fa-volume-up"></i> Âm Thanh: BẬT' : '<i class="fas fa-volume-mute"></i> Âm Thanh: TẮT';
+      if (soundActive) playBeep(900, 0.1);
     }
 
-    // Phát âm thanh khi rê chuột qua các nút
-    document.querySelectorAll('.hud-btn, .tab-btn, .tilt-card').forEach(el => {
-      el.addEventListener('mouseenter', () => playBeep(900, 'triangle', 0.03));
+    document.querySelectorAll('.tab-pill, .dossier-card, .hud-btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => playBeep(1000, 0.03, 'triangle'));
     });
 
-    /* ================= 2. CANVAS HẠT SAO NĂNG LƯỢNG TƯƠNG TÁC ================= */
+    /* ================= 2. CANVAS HẠT SAO ================= */
     const canvas = document.getElementById('particleCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const mouse = { x: null, y: null, radius: 120 };
+    const mouse = { x: null, y: null, r: 120 };
 
-    function resizeCanvas() {
+    function syncSize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', syncSize);
+    syncSize();
 
     window.addEventListener('mousemove', (e) => {
       mouse.x = e.x;
       mouse.y = e.y;
     });
 
-    class Particle {
+    class StarParticle {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
         this.size = Math.random() * 2 + 1;
-        this.baseX = this.x;
-        this.baseY = this.y;
-        this.speed = (Math.random() * 1.5) + 0.5;
+        this.speed = Math.random() * 1.2 + 0.4;
       }
       draw() {
         ctx.fillStyle = '#00f2fe';
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 6;
         ctx.shadowColor = '#00f2fe';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.closePath();
         ctx.fill();
       }
-      update() {
+      move() {
         this.y -= this.speed;
         if (this.y < 0) {
           this.y = canvas.height;
           this.x = Math.random() * canvas.width;
         }
-
-        // Né chuột
         let dx = mouse.x - this.x;
         let dy = mouse.y - this.y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          this.x -= (dx / dist) * force * 5;
-          this.y -= (dy / dist) * force * 5;
+        let d = Math.sqrt(dx * dx + dy * dy);
+        if (d < mouse.r) {
+          let push = (mouse.r - d) / mouse.r;
+          this.x -= (dx / d) * push * 4;
+          this.y -= (dy / d) * push * 4;
         }
       }
     }
 
-    for (let i = 0; i < 70; i++) {
-      particles.push(new Particle());
-    }
+    for (let i = 0; i < 65; i++) particles.push(new StarParticle());
 
-    function animateParticles() {
+    function loopStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animateParticles);
+      particles.forEach(p => { p.move(); p.draw(); });
+      requestAnimationFrame(loopStars);
     }
-    animateParticles();
+    loopStars();
 
-    /* ================= 3. 3D TILT TƯƠNG TÁC THEO CHUỘT TRÊN CARDS ================= */
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -12;
-        const rotateY = ((x - centerX) / centerX) * 12;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-      });
-    });
-
-    /* ================= 4. ĐIỀU HƯỚNG TABS ================= */
-    function switchTab(btn, tabId) {
-      playBeep(1200, 'sine', 0.08);
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    /* ================= 3. ĐIỀU HƯỚNG TABS ================= */
+    function navigateTab(btn, tabId) {
+      playBeep(1200, 0.08);
+      document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(tabId).classList.add('active');
     }
 
-    /* ================= 5. KHO DỮ LIỆU VÀ MODAL POP-UP ================= */
-    const deepData = {
+    /* ================= 4. KHO DỮ LIỆU ĐA PHƯƠNG TIỆN (ẢNH HD + THÔNG TIN CHI TIẾT) ================= */
+    const mediaVault = {
       frontend: {
-        category: "KHO DỮ LIỆU CÔNG NGHỆ",
-        title: "Front-end Architecture & Optimization",
-        body: `
-          <p>Trần Huỳnh Vũ tập trung phát triển giải pháp giao diện hướng đến tương lai:</p>
-          <ul style="margin: 15px 0 15px 20px; line-height: 1.8;">
-            <li><strong>Xử lý đồ họa trình duyệt:</strong> Tận dụng CSS Hardware Acceleration giúp mọi chuyển động mượt 60 FPS mà không giật lag.</li>
-            <li><strong>Clean JavaScript:</strong> Nắm vững ES6+, Async/Await, Web Audio API, Canvas 2D Rendering.</li>
-            <li><strong>Tư duy Mobile-First:</strong> Mọi thành phần đều tương thích với mọi độ phân giải từ iPhone mini đến màn hình 4K.</li>
+        chip: "KỸ NĂNG CỐT LÕI // CODE LAB",
+        img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+        title: "Lập Trình Web Frontend & Kiến Trúc Hiệu Năng",
+        specs: [
+          { name: "CÔNG NGHỆ CHÍNH", val: "HTML5, CSS3 3D, JS ES6+" },
+          { name: "HIỆU NĂNG TỐC ĐỘ", val: "60 FPS (Không giật lag)" },
+          { name: "DUNG LƯỢNG MÃ NGUỒN", val: "< 50KB (Cực nhẹ)" },
+          { name: "ĐÀO TẠO", val: "CĐ KTCN Nha Trang" }
+        ],
+        text: `
+          <p><strong>Triết lý lập trình của Vũ:</strong> Không xây dựng những trang web nặng nề phụ thuộc vào quá nhiều thư viện cồng kềnh. Thay vào đó, tôi tập trung tối ưu JavaScript thuần để đạt thời gian tải dưới 1 giây.</p>
+          <p style="margin-top:10px;"><strong>Quy trình xử lý kỹ thuật:</strong></p>
+          <ul style="margin-left:20px; line-height:1.8;">
+            <li>Tối ưu Render Tree của trình duyệt bằng cách kích hoạt GPU qua các thuộc tính CSS Transform và Will-Change.</li>
+            <li>Kiểm soát DOM chặt chẽ, sử dụng Event Delegation để tránh rò rỉ bộ nhớ (Memory Leak).</li>
+            <li>Chuẩn bị sẵn sàng lộ trình học nâng cao: ReactJS, TypeScript và TailwindCSS trong giai đoạn tới.</li>
           </ul>
         `
       },
       art: {
-        category: "KHO DỮ LIỆU NGHỆ THUẬT",
-        title: "Tư Duy Thẩm Mỹ & Phối Màu",
-        body: `
-          <p>Năng khiếu hội họa vẽ tay là bệ phóng giúp tôi tạo nên những trang web khác biệt:</p>
-          <ul style="margin: 15px 0 15px 20px; line-height: 1.8;">
-            <li>Biết cách sử dụng các gam màu tương phản cao (Cyberpunk Neon) mà mắt người xem vẫn dễ chịu.</li>
-            <li>Tự tay phác thảo UI/UX ra giấy nháp trước khi bắt tay vào gõ code.</li>
+        chip: "MỸ THUẬT & SÁNG TẠO",
+        img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80",
+        title: "Tư Duy Mỹ Thuật & Phối Màu Giao Diện UI/UX",
+        specs: [
+          { name: "PHONG CÁCH", val: "Cyberpunk & Glassmorphism" },
+          { name: "TỈ LỆ PHỐI MÀU", val: "60% Đen - 30% Kính - 10% Neon" },
+          { name: "CÔNG CỤ THIẾT KẾ", val: "Canva Pro, Sketching, Photoshop" },
+          { name: "THẾ MẠNH", val: "Vẽ tay phác thảo Wireframe" }
+        ],
+        text: `
+          <p>Khác biệt lớn nhất của tôi so với các lập trình viên khác là <strong>năng khiếu mỹ thuật và vẽ tay từ nhỏ</strong>. Điều này giúp tôi không cần sao chép khuôn mẫu có sẵn mà tự tay sáng tạo nên bảng màu riêng biệt.</p>
+          <p style="margin-top:10px;"><strong>Quy tắc áp dụng vào giao diện:</strong></p>
+          <ul style="margin-left:20px; line-height:1.8;">
+            <li>Sử dụng màu Neon Cyan (#00f2fe) kích thích thị giác, kết hợp cùng ánh sáng cực quang mờ không làm mỏi mắt người dùng.</li>
+            <li>Cân chỉnh tỷ lệ chữ (Typography) theo chuẩn quốc tế, giúp người xem dễ dàng lướt qua các thông tin quan trọng.</li>
           </ul>
         `
       },
       gaming: {
-        category: "PHÂN TÍCH TƯ DUY CHIẾN THUẬT",
-        title: "Chiến Thuật Thể Thao Điện Tử",
-        body: `
-          <p>Đạt mức <strong>Chiến Tướng Liên Quân Mobile</strong> giúp tôi rèn luyện các kỹ năng mềm quan trọng:</p>
-          <ul style="margin: 15px 0 15px 20px; line-height: 1.8;">
-            <li><strong>Lãnh đạo & Giao tiếp:</strong> Gọi mục tiêu lớn, giữ bình tĩnh của cả đội khi gặp thế trận khó.</li>
-            <li><strong>Tốc độ phản ứng:</strong> Đưa ra quyết định chớp nhoáng dưới áp lực căng thẳng.</li>
+        chip: "THỂ THAO ĐIỆN TỬ // ESPORTS",
+        img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
+        title: "Game MOBA Chiến Thuật & Kỹ Năng Lãnh Đạo",
+        specs: [
+          { name: "MỨC RANK CAO NHẤT", val: "Chiến Tướng (Top 1%)" },
+          { name: "TỰA GAME", val: "Liên Quân Mobile" },
+          { name: "TƯỚNG SỞ TRƯỜNG", val: "Sát Thủ / Đấu Sĩ / Rừng" },
+          { name: "KỸ NĂNG RÈN LUYỆN", val: "Xử lý áp lực & Call Team" }
+        ],
+        text: `
+          <p>Thể thao điện tử không chỉ để giải trí mà là một trường học tuyệt vời về <strong>tâm lý chiến và khả năng ra quyết định tức thì</strong>.</p>
+          <p style="margin-top:10px;"><strong>Bài học mang vào lập trình:</strong></p>
+          <ul style="margin-left:20px; line-height:1.8;">
+            <li><strong>Giữ cái đầu lạnh:</strong> Khi dự án gặp lỗi phát sinh (Bug), tôi giữ sự bình tĩnh hệt như lúc đội hình bị ép trụ để tìm ra nguyên nhân cốt lõi.</li>
+            <li><strong>Phối hợp đồng đội:</strong> Biết hy sinh lợi ích cá nhân vì mục tiêu chung của cả đội dự án.</li>
           </ul>
         `
       },
       video: {
-        category: "SÁNG TẠO ĐA PHƯƠNG TIỆN",
-        title: "Sản Xuất & Biên Tập Video",
-        body: `
-          <p>Kể câu chuyện cuộc sống bằng ngôn ngữ hình ảnh:</p>
-          <ul style="margin: 15px 0 15px 20px; line-height: 1.8;">
-            <li>Chuyên sản xuất video dạng ngắn (Shorts / Reels / TikTok) với kỹ thuật bắt nhịp bài hát.</li>
-            <li>Biến các chuyến phượt biển Nha Trang thành những thước phim đậm chất điện ảnh.</li>
+        chip: "ĐA PHƯƠNG TIỆN // VIDEO PRODUCTION",
+        img: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
+        title: "Biên Tập Video Kỹ Thuật Số & Nhịp Điệu",
+        specs: [
+          { name: "PHẦN MỀM CHÍNH", val: "CapCut PC / CapCut Pro" },
+          { name: "ĐỊNH DẠNG XUẤT", val: "4K 60FPS / 1080p 60FPS" },
+          { name: "PHONG CÁCH MÀU", val: "Teal & Orange / Cinematic" },
+          { name: "KỸ THUẬT TỦ", val: "Beat-sync & SFX Whoosh" }
+        ],
+        text: `
+          <p>Tôi yêu thích việc cắt ghép những video ngắn chia sẻ về cuộc sống sinh viên, cảnh sắc du lịch biển Nha Trang và truyền tải nguồn cảm hứng tích cực.</p>
+          <p style="margin-top:10px;"><strong>Quy trình dựng video chuẩn:</strong></p>
+          <ul style="margin-left:20px; line-height:1.8;">
+            <li>Nghe kỹ bài nhạc nền để đánh dấu điểm nhịp (Beats), sau đó cắt từng cảnh quay khớp từng giây của bài hát.</li>
+            <li>Thêm âm thanh phụ trợ (Sound FX) cho từng chuyển cảnh giúp người xem không thể rời mắt khỏi màn hình.</li>
           </ul>
         `
       },
-      project1: {
-        category: "HỒ SƠ DỰ ÁN",
-        title: "V-OS Hologram Interface",
-        body: `<p>Dự án này là minh chứng sống cho khả năng phối hợp giữa Canvas đồ họa, Web Audio API và CSS 3D Transforms mà không cần dùng đến các thư viện nặng nề bên thứ ba.</p>`
+      proj_vos: {
+        chip: "CASE STUDY DỰ ÁN #01",
+        img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+        title: "Hệ Điều Hành V-OS Hologram Portfolio",
+        specs: [
+          { name: "NGÔN NGỮ", val: "Vanilla HTML/CSS/JavaScript" },
+          { name: "ĐỒ HỌA", val: "HTML5 2D Canvas Particle Engine" },
+          { name: "ÂM THANH", val: "Web Audio API Synthesizer" },
+          { name: "TỐC ĐỘ LOAD", val: "Dưới 0.8 giây" }
+        ],
+        text: `
+          <p><strong>Mục tiêu:</strong> Phá vỡ hoàn toàn định kiến về những trang CV xin việc tẻ nhạt, tạo ra trải nghiệm công nghệ vị lai khiến người xem nhớ mãi.</p>
+          <p style="margin-top:10px;"><strong>Thành tựu kỹ thuật:</strong> Bộ tạo âm thanh được lập trình trực tiếp bằng bộ dao động sóng (OscillatorNode) của trình duyệt mà không cần tải bất kỳ file MP3 nào, tiết kiệm tối đa băng thông người dùng.</p>
+        `
       },
-      project2: {
-        category: "HỒ SƠ DỰ ÁN",
-        title: "Nha Trang Travel Experience",
-        body: `<p>Ứng dụng giới thiệu văn hóa và cảnh đẹp Nha Trang quê hương với khả năng lọc quán ngon, định vị các bãi lặn san hô đẹp nhất.</p>`
+      proj_travel: {
+        chip: "CASE STUDY DỰ ÁN #02",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        title: "Cổng Khám Phá Du Lịch Biển Nha Trang",
+        specs: [
+          { name: "MỤC TIÊU", val: "Quảng bá du lịch quê hương" },
+          { name: "TÍNH NĂNG", val: "Bộ lọc quán ăn & bãi biển đẹp" },
+          { name: "TÍCH HỢP", val: "Google Maps chỉ đường trực quan" },
+          { name: "THIẾT BỊ HỖ TRỢ", val: "Tối ưu 100% Smartphone" }
+        ],
+        text: `
+          <p>Trang web tổng hợp những địa điểm check-in độc đáo nhất của Nha Trang: Đèo Lương Sơn, Hòn Mun, Tháp Bà Ponagar cùng danh sách các quán ăn đặc sản (Nem nướng, bún sứa) với đánh giá chân thực.</p>
+        `
+      },
+      proj_task: {
+        chip: "CASE STUDY DỰ ÁN #03",
+        img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=80",
+        title: "Smart Task & Pomodoro Deadline Manager",
+        specs: [
+          { name: "LƯU TRỮ", val: "Trình duyệt LocalStorage" },
+          { name: "ĐỒNG HỒ TẬP TRUNG", val: "Pomodoro 25p / 5p nghỉ" },
+          { name: "PHÂN LOẠI", val: "Khẩn cấp / Quan trọng / Thường" },
+          { name: "MÃ NGUỒN", val: "JavaScript DOM Array Manipulation" }
+        ],
+        text: `
+          <p>Giải pháp hữu hiệu giúp sinh viên vượt qua thói quen trì hoãn. Mọi bài tập deadline đều được lưu trữ trực tiếp trên máy người dùng mà không cần tài khoản đăng nhập phức tạp.</p>
+        `
+      },
+      hobby_travel: {
+        chip: "ĐỜI SỐNG // KHÁM PHÁ CUNG ĐƯỜNG",
+        img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
+        title: "Phượt Xe Máy & Cung Đường Biển Đẹp Nhất Nha Trang",
+        specs: [
+          { name: "PHƯƠNG TIỆN", val: "Xe máy phượt tự do" },
+          { name: "CUNG ĐƯỜNG TỦ", val: "Đèo Lương Sơn & Đèo Cù Hin" },
+          { name: "THỜI ĐIỂM ĐẸP", val: "5h00 sáng ngắm bình minh biển" },
+          { name: "MỤC ĐÍCH", val: "Tái tạo năng lượng sáng tạo" }
+        ],
+        text: `
+          <p>Cảm giác chạy xe máy lướt qua một bên là vách núi đá sừng sững, một bên là biển xanh bao la của vịnh Nha Trang đem lại cảm xúc bình yên và nguồn cảm hứng bất tận để tôi sáng tạo ra những giao diện web tuyệt đẹp.</p>
+        `
+      },
+      hobby_music: {
+        chip: "CẢM HỨNG // KHÔNG GIAN ÂM THANH",
+        img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
+        title: "Âm Nhạc Cho Trạng Thái Tập Trung Tuyệt Đối (Flow State)",
+        specs: [
+          { name: "THỂ LOẠI CHÍNH", val: "Lo-Fi Beats, Synthwave, Cyber Chill" },
+          { name: "THỜI LƯỢNG NGHE", val: "3 - 5 tiếng / ngày khi viết code" },
+          { name: "TAI NGHE DÙNG", val: "Over-ear chống ồn chủ động" },
+          { name: "HIỆU QUẢ", val: "Tăng 200% năng suất tập trung" }
+        ],
+        text: `
+          <p>Khi đeo tai nghe và bật nhạc không lời, não bộ của tôi ngay lập tức bước vào vùng tập trung sâu. Tiếng mưa rơi kết hợp với giai điệu piano trầm ấm giúp việc đọc và gỡ lỗi hàng nghìn dòng code trở nên nhẹ nhàng như một bài thơ.</p>
+        `
+      },
+      hobby_ai: {
+        chip: "CÔNG NGHỆ MỚI // PHÒNG THÍ NGHIỆM AI",
+        img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+        title: "Ứng Dụng Mô Hình AI Vào Quy Trình Phát Triển Web",
+        specs: [
+          { name: "MÔ HÌNH DÙNG", val: "Claude 3.5 Sonnet, ChatGPT-4o" },
+          { name: "TẠO ẢNH Ý TƯỞNG", val: "Midjourney v6" },
+          { name: "TỐC ĐỘ GIA TĂNG", val: "Nhanh gấp 3 lần bình thường" },
+          { name: "ĐỊNH HƯỚNG", val: "Tích hợp API AI vào Web 2025" }
+        ],
+        text: `
+          <p>Tôi tin rằng lập trình viên thế hệ mới không đối đầu với AI mà sử dụng AI như một người trợ lý đắc lực. Tôi dùng AI để gợi ý giải pháp tối ưu thuật toán, phân tích lỗi cú pháp và tự động hóa những tác vụ lặp lại nhàm chán.</p>
+        `
       }
     };
 
-    function openDeepDive(key) {
-      playBeep(1500, 'square', 0.1);
-      const data = deepData[key];
-      if (!data) return;
-      document.getElementById('modalCategory').textContent = data.category;
-      document.getElementById('modalHeading').textContent = data.title;
-      document.getElementById('modalBody').innerHTML = data.body;
-      document.getElementById('sciModal').classList.add('active');
-    }
+    function openMediaModal(key) {
+      playBeep(1400, 0.09, 'square');
+      const item = mediaVault[key];
+      if (!item) return;
 
-    function closeSciModal() {
-      playBeep(400, 'sine', 0.08);
-      document.getElementById('sciModal').classList.remove('active');
-    }
+      document.getElementById('mChip').textContent = item.chip;
+      document.getElementById('mImg').src = item.img;
+      document.getElementById('mTitle').textContent = item.title;
+      document.getElementById('mText').innerHTML = item.text;
 
-    function closeModalOutside(e) {
-      if (e.target.id === 'sciModal') closeSciModal();
-    }
-
-    /* ================= 6. HACKER CONSOLE CLI LOGIC ================= */
-    const termInput = document.getElementById('termInput');
-    const termOutput = document.getElementById('termOutput');
-
-    function handleTerminal(e) {
-      if (e.key === 'Enter') {
-        const cmd = termInput.value.trim().toLowerCase();
-        playBeep(700, 'sine', 0.05);
-        termOutput.innerHTML += `<div><span style="color:var(--neon-cyan)">user@cyber:~$</span> ${cmd}</div>`;
-
-        if (cmd === 'help') {
-          termOutput.innerHTML += `
-            <div style="color:#ffd166;">
-              DANH SÁCH LỆNH KHẢ DỤNG:<br>
-              - <strong>about</strong>: Thông tin cá nhân Trần Huỳnh Vũ<br>
-              - <strong>skills</strong>: Danh sách kỹ năng chính<br>
-              - <strong>contact</strong>: Email và liên hệ mạng xã hội<br>
-              - <strong>clear</strong>: Xóa trắng màn hình console
-            </div>`;
-        } else if (cmd === 'about') {
-          termOutput.innerHTML += `<div>Trần Huỳnh Vũ - Sinh viên CNTT Trường CĐ Kỹ Thuật Công Nghệ Nha Trang. Đam mê thiết kế tương lai.</div>`;
-        } else if (cmd === 'skills') {
-          termOutput.innerHTML += `<div>Kỹ năng: HTML5, CSS3 3D, JS ES6+, Mỹ thuật, Gaming chiến thuật, Edit video.</div>`;
-        } else if (cmd === 'contact') {
-          termOutput.innerHTML += `<div>Email: tranvu11102001@gmail.com | Quê quán: Nha Trang - Khánh Hòa.</div>`;
-        } else if (cmd === 'clear') {
-          termOutput.innerHTML = '';
-        } else {
-          termOutput.innerHTML += `<div style="color:var(--neon-pink);">Lệnh không hợp lệ: "${cmd}". Hãy gõ 'help' để xem danh sách lệnh!</div>`;
-        }
-
-        termInput.value = '';
-        termOutput.scrollTop = termOutput.scrollHeight;
+      // Render bảng thông số
+      const specsContainer = document.getElementById('mSpecs');
+      specsContainer.innerHTML = '';
+      if (item.specs && item.specs.length > 0) {
+        item.specs.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'spec-item';
+          div.innerHTML = `<div class="spec-name">${s.name}</div><div class="spec-val">${s.val}</div>`;
+          specsContainer.appendChild(div);
+        });
+        specsContainer.style.display = 'grid';
+      } else {
+        specsContainer.style.display = 'none';
       }
+
+      document.getElementById('mediaModal').classList.add('active');
     }
 
-    /* ================= 7. MINI GAME BẮN BUG ================= */
-    let score = 0;
-    let timer = 30;
-    let gameInterval = null;
-    let bugTimer = null;
-    const theBug = document.getElementById('theBug');
-    const spawnZone = document.getElementById('spawnZone');
-
-    function startGame() {
-      score = 0;
-      timer = 30;
-      document.getElementById('gameScore').textContent = score;
-      document.getElementById('gameTimer').textContent = timer + 's';
-      theBug.style.display = 'flex';
-      playBeep(1200, 'square', 0.2);
-
-      clearInterval(gameInterval);
-      clearInterval(bugTimer);
-
-      moveBug();
-      bugTimer = setInterval(moveBug, 800);
-
-      gameInterval = setInterval(() => {
-        timer--;
-        document.getElementById('gameTimer').textContent = timer + 's';
-        if (timer <= 0) {
-          clearInterval(gameInterval);
-          clearInterval(bugTimer);
-          theBug.style.display = 'none';
-          alert(`HẾT GIỜ! Bạn đã tiêu diệt được ${score} con Bug và nhận được Huy Hiệu Thợ Săn Code!`);
-        }
-      }, 1000);
+    function closeModal() {
+      playBeep(500, 0.08);
+      document.getElementById('mediaModal').classList.remove('active');
     }
 
-    function moveBug() {
-      const maxX = spawnZone.clientWidth - 60;
-      const maxY = spawnZone.clientHeight - 60;
-      theBug.style.left = Math.floor(Math.random() * maxX) + 'px';
-      theBug.style.top = Math.floor(Math.random() * maxY) + 'px';
+    function closeModalByBackdrop(e) {
+      if (e.target.id === 'mediaModal') closeModal();
     }
 
-    function hitBug() {
-      playBeep(1800, 'square', 0.08);
-      score += 10;
-      document.getElementById('gameScore').textContent = score;
-      moveBug();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* ================= 5. FAQ TOGGLE ================= */
+    function toggleFaq(el) {
+      playBeep(850, 0.05);
+      el.classList.toggle('active');
     }
 
-    function triggerEasterEgg() {
-      playBeep(2400, 'sawtooth', 0.4);
-      document.body.style.filter = "invert(1)";
-      setTimeout(() => {
-        document.body.style.filter = "none";
-      }, 300);
-      alert("⚡ HỆ THỐNG ĐÃ ĐƯỢC SIÊU NẠP NĂNG LƯỢNG 100%!");
+    /* ================= 6. HÀM SAO CHÉP EMAIL NHANH ================= */
+    function copyInfo(text, message) {
+      playBeep(1600, 0.1);
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copyToast');
+        document.getElementById('toastMsg').textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      });
     }
   </script>
 </body>
